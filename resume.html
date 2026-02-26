@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cathy M. Dela Cruz - Virtual Assistant</title>
+  
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary-color: #2563eb;        /* Professional Blue */
+      --primary-dark: #1e40af;
+      --secondary-color: #0f172a;      /* Dark Navy */
+      --accent-color: #3b82f6;
+      --bg-light: #f8fafc;
+      --text-main: #334155;
+      --text-light: #64748b;
+      --border-color: #e2e8f0;
+      --white: #ffffff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text-main);
+      line-height: 1.6;
+      background-color: var(--white);
+    }
+
+    /* Navigation */
+    .navbar {
+      background: var(--white);
+      border-bottom: 1px solid var(--border-color);
+      padding: 1rem 0;
+    }
+
+    .navbar-brand {
+      font-weight: 700;
+      color: var(--secondary-color);
+      font-size: 1.2rem;
+    }
+
+    .nav-link {
+      color: var(--text-light);
+      font-weight: 500;
+      font-size: 0.95rem;
+      padding: 0.5rem 1rem !important;
+      transition: color 0.2s;
+    }
+
+    .nav-link:hover {
+      color: var(--primary-color);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 6rem 0 4rem;
+      background: linear-gradient(135deg, #eff6ff 0%, #ffffff 100%);
+    }
+
+    .profile-container {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    /* ========== PUT YOUR PHOTO HERE ========== */
+    .profile-img {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--white);
+      box-shadow: 0 10px 30px rgba(37, 99, 235, 0.15);
+      background-color: #e2e8f0; /* Placeholder gray */
+    }
+
+    .hero-content {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .hero-subtitle {
+      color: var(--primary-color);
+      font-weight: 600;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-title {
+      color: var(--secondary-color);
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .hero-text {
+      color: var(--text-light);
+      font-size: 1.15rem;
+      margin-bottom: 2rem;
+    }
+
+    /* Buttons */
+    .btn-primary-custom {
+      background-color: var(--primary-color);
+      color: var(--white);
+      border: none;
+      padding: 0.85rem 2rem;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .btn-primary-custom:hover {
+      background-color: var(--primary-dark);
+      color: var(--white);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+    }
+
+    .btn-outline-custom {
+      background-color: transparent;
+      color: var(--secondary-color);
+      border: 2px solid var(--border-color);
+      padding: 0.85rem 2rem;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .btn-outline-custom:hover {
+      border-color: var(--primary-color);
+      color: var(--primary-color);
+    }
+
+    /* Sections */
+    section {
+      padding: 5rem 0;
+    }
+
+    .section-title {
+      color: var(--secondary-color);
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-subtitle {
+      color: var(--text-light);
+      margin-bottom: 3rem;
+    }
+
+    /* Cards */
+    .custom-card {
+      background: var(--white);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 2rem;
+      transition: all 0.3s;
+    }
+
+    .custom-card:hover {
+      border-color: var(--primary-color);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Skills */
+    .skill-tag {
+      display: inline-block;
+      background: #eff6ff;
+      color: var(--primary-color);
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin: 0.3rem;
+      transition: all 0.2s;
+    }
+
+    .skill-tag:hover {
+      background: var(--primary-color);
+      color: var(--white);
+    }
+
+    /* Experience */
+    .exp-card {
+      border-left: 4px solid var(--primary-color);
+      padding-left: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .exp-title {
+      color: var(--secondary-color);
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    .exp-company {
+      color: var(--primary-color);
+      font-weight: 500;
+    }
+
+    .exp-date {
+      color: var(--text-light);
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .exp-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .exp-list li {
+      color: var(--text-main);
+      margin-bottom: 0.5rem;
+      position: relative;
+      padding-left: 1.25rem;
+    }
+
+    .exp-list li::before {
+      content: "•";
+      color: var(--primary-color);
+      position: absolute;
+      left: 0;
+      font-weight: bold;
+    }
+
+    /* Contact */
+    .contact-section {
+      background-color: var(--bg-light);
+    }
+
+    .contact-item {
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .contact-icon {
+      width: 60px;
+      height: 60px;
+      background: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      font-size: 1.5rem;
+      color: var(--primary-color);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .contact-label {
+      color: var(--text-light);
+      font-size: 0.9rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .contact-value {
+      color: var(--secondary-color);
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--secondary-color);
+      color: var(--white);
+      padding: 2rem 0;
+    }
+
+    .footer-text {
+      color: #94a3b8;
+      font-size: 0.9rem;
+    }
+
+    .social-link {
+      color: var(--white);
+      font-size: 1.25rem;
+      margin-left: 1rem;
+      transition: color 0.2s;
+    }
+
+    .social-link:hover {
+      color: var(--primary-color);
+    }
+
+    @media (max-width: 768px) {
+      .hero-title { font-size: 2.25rem; }
+      .hero { padding: 5rem 0 3rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">Cathy Dela Cruz</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      
+      <!-- ========== YOUR PHOTO GOES HERE ========== -->
+      <!-- Replace the src below with your photo file (e.g., "myphoto.jpg") -->
+      <div class="profile-container">
+        <img src="109aa3b4a02a4dd88150ad269d5e5de8.jpg" alt="Cathy M. Dela Cruz" class="profile-img">
+      </div>
+      
+      <div class="hero-content">
+        <p class="hero-subtitle">Virtual Administrative Assistant</p>
+        <h1 class="hero-title">Cathy M. Dela Cruz</h1>
+        <p class="hero-text">
+          A dedicated professional with 4+ years of customer service experience transitioning into virtual assistance. Committed to delivering efficient, reliable, and client-focused support.
+        </p>
+        <div class="d-flex gap-3 justify-content-center flex-wrap">
+          <a href="#contact" class="btn btn-primary-custom">
+            <i class="fa-regular fa-envelope me-2"></i>Contact Me
+          </a>
+          <a href="resume.pdf" class="btn btn-outline-custom" download>
+            <i class="fa-regular fa-file-arrow-down me-2"></i>Download Resume
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <h2 class="section-title">About Me</h2>
+          <p class="section-subtitle">My professional background and goals</p>
+          
+          <div class="custom-card">
+            <p class="mb-4">
+              I am a dedicated professional with <strong>4 years of experience</strong> as a Customer Service Representative in a leading company in BGC. Throughout my career, I have developed strong communication skills, problem-solving abilities, and the discipline to manage multiple tasks effectively in fast-paced environments.
+            </p>
+            <p class="mb-0">
+              I am now transitioning into the Virtual Assistant field, leveraging my transferable skills such as time management, adaptability, and client-focused service to help businesses streamline their operations and deliver exceptional client experiences.
+            </p>
+            
+            <hr class="my-4" style="border-color: var(--border-color);">
+            
+            <h5 style="color: var(--secondary-color);">Career Objective</h5>
+            <p class="mb-0" style="color: var(--text-light);">
+              To secure a Virtual Administrative Assistant role where I can apply my expertise to provide reliable and efficient support while continuing to grow professionally in the remote work environment.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" style="background-color: var(--bg-light);">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <h2 class="section-title">Skills</h2>
+          <p class="section-subtitle">What I bring to the table</p>
+          
+          <div class="custom-card">
+            <div class="row">
+              <div class="col-md-6">
+                <span class="skill-tag"><i class="fa-solid fa-headset me-2"></i>Customer Service</span>
+                <span class="skill-tag"><i class="fa-regular fa-envelope me-2"></i>Email Management</span>
+                <span class="skill-tag"><i class="fa-regular fa-calendar me-2"></i>Scheduling</span>
+                <span class="skill-tag"><i class="fa-solid fa-clock me-2"></i>Time Management</span>
+              </div>
+              <div class="col-md-6">
+                <span class="skill-tag"><i class="fa-brands fa-microsoft me-2"></i>MS Office Suite</span>
+                <span class="skill-tag"><i class="fa-solid fa-comments me-2"></i>Communication</span>
+                <span class="skill-tag"><i class="fa-solid fa-list-check me-2"></i>Organization</span>
+                <span class="skill-tag"><i class="fa-solid fa-user-shield me-2"></i>Confidentiality</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience Section -->
+  <section id="experience">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <h2 class="section-title">Experience</h2>
+          <p class="section-subtitle">My professional journey</p>
+          
+          <div class="exp-card">
+            <h3 class="exp-title">Customer Service Representative</h3>
+            <p class="exp-company">Leading Company in BGC</p>
+            <span class="exp-date"><i class="fa-regular fa-calendar me-2"></i>4 Years</span>
+            
+            <ul class="exp-list">
+              <li>Managed high-volume customer inquiries via phone and email with a focus on satisfaction.</li>
+              <li>Resolved customer complaints efficiently, ensuring positive outcomes and retention.</li>
+              <li>Maintained detailed records of customer interactions in CRM systems.</li>
+              <li>Collaborated with cross-functional teams to improve service processes.</li>
+              <li>Trained and mentored new hires on company protocols and best practices.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact-section">
+    <div class="container">
+      <h2 class="section-title">Get In Touch</h2>
+      <p class="section-subtitle">Feel free to contact me for opportunities</p>
+      
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="row">
+            <div class="col-md-4">
+              <div class="contact-item">
+                <div class="contact-icon">
+                  <i class="fa-regular fa-envelope"></i>
+                </div>
+                <p class="contact-label">Email</p>
+                <p class="contact-value">your.email@gmail.com</p>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="contact-item">
+                <div class="contact-icon">
+                  <i class="fa-solid fa-phone"></i>
+                </div>
+                <p class="contact-label">Phone</p>
+                <p class="contact-value">+63 912 345 6789</p>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="contact-item">
+                <div class="contact-icon">
+                  <i class="fa-brands fa-linkedin-in"></i>
+                </div>
+                <p class="contact-label">LinkedIn</p>
+                <p class="contact-value">linkedin.com/in/cathy</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center flex-wrap">
+        <p class="footer-text mb-0">&copy; 2026 Cathy M. Dela Cruz. All rights reserved.</p>
+        <div class="social-links">
+          <a href="#" class="social-link"><i class="fa-brands fa-linkedin"></i></a>
+          <a href="#" class="social-link"><i class="fa-brands fa-facebook"></i></a>
+          <a href="#" class="social-link"><i class="fa-brands fa-twitter"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
